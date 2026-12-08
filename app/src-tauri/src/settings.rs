@@ -64,11 +64,11 @@ pub enum CursorColor {
 #[derive(Serialize, Deserialize, Clone, Copy, PartialEq, Eq, Debug, Default)]
 pub enum AppIcon {
     K1,
+    K2,
+    K3,
     #[default]
     // K7 (a monogram) was dropped; a saved K7 falls back to the default
     #[serde(alias = "K7")]
-    K2,
-    K3,
     K4,
     K5,
     K6,
@@ -342,7 +342,7 @@ impl Default for Settings {
             dictation_language: "auto".into(),
             custom_words: String::new(),
             cursor_color: CursorColor::Blue,
-            app_icon: AppIcon::K2,
+            app_icon: AppIcon::K4,
             hide_cursor: false,
             subtitles: true,
             sounds: true,
@@ -505,7 +505,7 @@ mod tests {
         assert_eq!((s.claude_model.as_str(), s.claude_effort.as_str()), ("opus", "low"));
         assert_eq!(s.default_access, crate::chats::Access::FullAccess);
         assert!(!s.suggest_next_steps && s.use_screen);
-        assert_eq!(s.app_icon, AppIcon::K2);
+        assert_eq!(s.app_icon, AppIcon::K4);
         // a choice made afterwards sticks
         s.claude_effort = "high".into();
         assert!(!s.migrate());

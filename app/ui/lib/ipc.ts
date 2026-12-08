@@ -29,7 +29,7 @@ export const APP_ICONS: { id: AppIcon; name: string; note: string; tile: string 
   { id: "B1", name: "B1 · Classic", note: "Original mint & blue visor robot", tile: iconB1 },
 ];
 
-export const appIconMeta = (id?: AppIcon) => APP_ICONS.find((x) => x.id === id) ?? APP_ICONS[1];
+export const appIconMeta = (id?: AppIcon) => APP_ICONS.find((x) => x.id === id) ?? APP_ICONS[3];
 export const appIconTile = (id?: AppIcon) => appIconMeta(id).tile;
 
 export interface Settings {

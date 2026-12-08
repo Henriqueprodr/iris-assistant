@@ -31,7 +31,7 @@ const state: AppState = {
     anthropic_key: "", openai_key: "", brain: "Claude", anthropic_model: "claude-sonnet-5-5", anthropic_fast_model: "claude-haiku-5-5",
     openai_model: "gpt-5.1", openai_fast_model: "gpt-5.1-mini", transcribe_model: "gpt-4o-transcribe", tts_model: "gpt-4o-mini-tts",
     voice: "coral", use_system_voice: true, speech_speed: 1, language: "en", dictation_language: "auto", custom_words: "",
-    cursor_color: "Blue", app_icon: "K2", hide_cursor: false, subtitles: true, sounds: true, suggest_next_steps: true, speak_job_results: true,
+    cursor_color: "Blue", app_icon: "K4", hide_cursor: false, subtitles: true, sounds: true, suggest_next_steps: true, speak_job_results: true,
     push_to_talk: "CtrlOption", dictation: "ShiftControl", jobs_folder: "~/Documents/Iris Jobs", claude_path: "",
     claude_model: "sonnet", claude_fast_model: "haiku", claude_effort: "", claude_fast_effort: "", system_voice: "", prefer_on_device: false, invisible: true,
     did_set_login: true, use_claude_code_endpoint: false, read_browser_history: false, global_shortcuts: true, read_screen_text: true, scroll_to_see: true, web_access: true, cap_ocr: true,

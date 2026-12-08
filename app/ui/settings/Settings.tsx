@@ -301,7 +301,7 @@ function AppearancePage({ s, set }: { s: S; set: Edit }) {
       <Card title="App icon" note="Updates Iris.app's icon in Finder / Spotlight, the toolbar button, menu bar popover, and About. Relaunch Finder or your Dock if macOS keeps an older icon cached.">
         <div className="grid grid-cols-3 gap-2.5 p-3.5">
           {APP_ICONS.map(({ id, name, note, tile }) => {
-            const on = (s.app_icon ?? "K2") === id;
+            const on = (s.app_icon ?? "K4") === id;
             return (
               <button
                 key={id}

@@ -200,10 +200,10 @@ const MARK_SHAPES: Record<AppIcon, ReactNode> = {
 };
 
 /** Iris's monochrome mark, rendered inline so currentColor always works without CSS mask URL issues. */
-export function Mark({ icon = "K2", className = "size-[18px]" }: { icon?: AppIcon; className?: string }) {
+export function Mark({ icon = "K4", className = "size-[18px]" }: { icon?: AppIcon; className?: string }) {
   return (
     <svg aria-hidden viewBox="0 0 24 24" fill="currentColor" className={className}>
-      {MARK_SHAPES[icon] ?? MARK_SHAPES.K2}
+      {MARK_SHAPES[icon] ?? MARK_SHAPES.K4}
     </svg>
   );
 }
