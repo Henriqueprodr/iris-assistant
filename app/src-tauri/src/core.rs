@@ -474,7 +474,12 @@ impl Core {
             let _ = autolaunch.enable();
             settings.did_set_login = true;
             settings.save();
-            let _ = tx.send(Ev::Ui(UiAction::OpenSettings { page: Some("permissions".into()) }));
+            // once the windows are up
+            let ftx = tx.clone();
+            std::thread::spawn(move || {
+                std::thread::sleep(std::time::Duration::from_millis(1500));
+                let _ = ftx.send(Ev::Ui(UiAction::OpenSettings { page: Some("permissions".into()) }));
+            });
         }
         let launch_at_login = autolaunch.is_enabled().unwrap_or(false);
         if launch_at_login {
