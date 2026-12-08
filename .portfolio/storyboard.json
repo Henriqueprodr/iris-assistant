@@ -1,0 +1,166 @@
+{
+  "slug": "iris-assistant",
+  "app": {
+    "name": "Iris",
+    "processName": "Iris",
+    "bundlePath": "app/build/Iris.app",
+    "build": "IRIS_INSTALL= CODESIGN_IDENTITY=- sh app/bundle.sh",
+    "launch": "IRIS_DATA_DIR={demoDir} {bundlePath}/Contents/MacOS/iris &",
+    "quit": "pkill -f 'Iris.app/Contents/MacOS/iris$'",
+    "demoData": "demo/",
+    "nativeScreenshot": null,
+    "theme": "dark",
+    "windowSize": [
+      1440,
+      900
+    ],
+    "cropTop": 0,
+    "needs": [
+      "Quit the owner's own Iris first (it shares the hotkeys); the demo copy runs on demo/ data only",
+      "Screen Recording and Accessibility granted to the demo build (ad-hoc builds may need re-granting)",
+      "Claude Code installed and signed in, or ANTHROPIC_API_KEY in the environment, for live answers",
+      "A neutral app staged behind it for the screen questions, e.g. an export dialog or a train timetable page in Safari",
+      "demo/settings.json keeps invisible=false so the bar, chat and drawings show up in captures"
+    ]
+  },
+  "stills": [
+    {
+      "id": "hero",
+      "title": "Ask about anything on your screen",
+      "surface": "display",
+      "setup": [
+        {
+          "type": "keys",
+          "value": "cmd+return"
+        },
+        {
+          "type": "type",
+          "value": "Which of these export options keeps my layers?"
+        },
+        {
+          "type": "keys",
+          "value": "return"
+        },
+        {
+          "type": "wait",
+          "ms": 9000
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "title": "Every chat and job, searchable",
+      "surface": "region",
+      "region": {
+        "anchor": "screen-center",
+        "w": 760,
+        "h": 560
+      },
+      "setup": [
+        {
+          "type": "keys",
+          "value": "cmd+return"
+        },
+        {
+          "type": "type",
+          "value": "trains"
+        },
+        {
+          "type": "wait",
+          "ms": 800
+        }
+      ]
+    },
+    {
+      "id": "menubar",
+      "title": "Lives in the menu bar",
+      "surface": "region",
+      "region": {
+        "anchor": "menubar-right",
+        "w": 420,
+        "h": 520
+      },
+      "setup": [
+        {
+          "type": "click",
+          "x": 0.93,
+          "y": 0.01
+        },
+        {
+          "type": "wait",
+          "ms": 600
+        }
+      ]
+    }
+  ],
+  "video": {
+    "durationSec": 20,
+    "surface": "display",
+    "cursor": true,
+    "beats": [
+      {
+        "at": 0.0,
+        "action": {
+          "type": "wait"
+        },
+        "caption": "Iris sits quietly at the top of your screen"
+      },
+      {
+        "at": 2.0,
+        "action": {
+          "type": "keys",
+          "value": "cmd+return"
+        },
+        "caption": "Ask about what's on screen"
+      },
+      {
+        "at": 4.0,
+        "action": {
+          "type": "type",
+          "value": "Which of these export options keeps my layers?"
+        },
+        "caption": null
+      },
+      {
+        "at": 7.0,
+        "action": {
+          "type": "keys",
+          "value": "return"
+        },
+        "caption": "It answers, then points and draws",
+        "zoom": {
+          "x": 0.5,
+          "y": 0.45,
+          "scale": 1.3,
+          "holdSec": 4.0
+        }
+      },
+      {
+        "at": 15.0,
+        "action": {
+          "type": "keys",
+          "value": "escape"
+        },
+        "caption": "Esc stops it any time"
+      },
+      {
+        "at": 17.0,
+        "action": {
+          "type": "wait"
+        },
+        "caption": "Or hold ⌃⌥ and just talk"
+      }
+    ]
+  },
+  "trailer": {
+    "title": "Iris",
+    "tagline": "A voice companion that sees your screen and points at the answer.",
+    "outro": "github.com/Henriqueprodr/iris-assistant"
+  },
+  "privacyCheck": [
+    "henrique",
+    "Hypixel",
+    "SkyBlock",
+    "Prism"
+  ]
+}
