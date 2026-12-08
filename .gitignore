@@ -1,0 +1,69 @@
+# --- open-source-prep: private working state ---
+.oss/
+seeds.local/
+config.local.*
+.env
+.env.*
+!.env.example
+.private/
+
+# --- Craft Anything / REA residue ---
+agent-session.jsonl
+build-activity.log
+craft.json
+feed.json
+usage.json
+questions.json
+investigation.cany/
+/inbox/
+/pinned/
+/checks/
+/capture/
+/reference/
+/attachments/
+MECHANICS.md
+mechanics.json
+*ghidra*/
+*.gpr
+*.rep/
+/archive/
+this-is-merely-*.md
+
+# --- agent / editor notes ---
+CLAUDE.md
+AGENTS.md
+.claude/
+.codex/
+.cursor/
+
+# --- design explorations (only the chosen icon source is tracked) ---
+/app/design/*
+!/app/design/icon/
+/app/shots/
+
+# --- backups & personal artefacts ---
+backup-*/
+*-backup-*/
+*.bak
+Screenshot *.png
+Screen Recording *.mov
+*.raw.plist
+*client_secret*.json
+*.p12
+*.mobileprovision
+
+# --- build output ---
+target/
+node_modules/
+dist/
+build/
+*.tsbuildinfo
+**/src-tauri/gen/
+app/src-tauri/resources/bin/
+*.app
+*.dmg
+*.zip
+SHA256SUMS.txt
+
+# --- macOS ---
+.DS_Store
