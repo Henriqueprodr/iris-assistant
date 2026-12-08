@@ -2,7 +2,7 @@
 # After each release: set version, and sha256 from the release's SHA256SUMS.txt.
 cask "iris-assistant" do
   version "0.1.0"
-  sha256 :no_check # replace with the zip's sha256 for v0.1.0
+  sha256 "44822b260e102717d1df4818de3bcb2c87ab039a79b3f1c5fbdbd7ed32dd49ea"
 
   url "https://github.com/Henriqueprodr/iris-assistant/releases/download/v#{version}/Iris-#{version}.zip"
   name "Iris"
