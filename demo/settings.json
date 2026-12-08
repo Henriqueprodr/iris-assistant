@@ -1,0 +1,11 @@
+{
+  "settings_version": 3,
+  "did_set_login": true,
+  "brain": "Claude",
+  "app_icon": "K2",
+  "cursor_color": "Blue",
+  "sounds": true,
+  "subtitles": true,
+  "invisible": false,
+  "default_access": "Assist"
+}

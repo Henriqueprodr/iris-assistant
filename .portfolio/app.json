@@ -1,0 +1,40 @@
+{
+  "slug": "iris-assistant",
+  "name": "Iris",
+  "monogram": "Ir",
+  "repo": { "owner": "Henriqueprodr", "name": "iris-assistant" },
+  "category": "Desktop AI",
+  "tone": "doppler",
+  "tagline": "A voice companion that sees your screen, points at the answer and can do it for you.",
+  "description": "Hold a key and ask: Iris looks at your screen and the full text of the windows on it, answers out loud, and flies a little cursor to what it means, drawing circles and arrows over any app. In Full Access chats it clicks, types and runs tasks on your Mac, with switches and approvals for every kind of action.",
+  "valueProp": "Hold a key, ask about your screen, and it points at the answer, using your Claude subscription.",
+  "arch": "Apple Silicon",
+  "minMacOS": "macOS 13+",
+  "license": "MIT",
+  "distribution": "GitHub Releases · Homebrew",
+  "notarized": false,
+  "homebrew": "brew install --cask henriqueprodr/tap/iris-assistant",
+  "capabilities": [
+    { "title": "Talk or type", "body": "Hold ⌃⌥ and speak, double-tap ⌃ to type, or press ⌘↩ in any app. Replies are spoken and streamed into a slim panel at the top of the screen." },
+    { "title": "Sees whole windows", "body": "With each question it sends a screenshot plus the full Accessibility text of the windows on screen, including what's scrolled out of view." },
+    { "title": "Points and draws", "body": "A companion cursor flies to the control it's talking about and marks it with circles, boxes, arrows and highlights on a click-through overlay." },
+    { "title": "Uses your Mac when you let it", "body": "Full Access chats click, type, switch apps, run AppleScript or shell commands and edit files. Each ability has a switch, and risky steps ask first. Esc stops it." },
+    { "title": "Jobs, projects, skills, memory", "body": "Bigger asks become background jobs that write you a note, once or on a schedule. Projects carry instructions and HTTP APIs, skills refine themselves, and memory is global and per project." },
+    { "title": "Dictate anywhere", "body": "Hold ⇧⌃ and speak; on-device Apple Speech turns it into text in the app you're using." }
+  ],
+  "underTheHood": {
+    "summary": "A Tauri 2 menu-bar app: a Rust core runs a streaming tool loop against your chosen model, React windows render the panel and overlay, and two small Swift helpers handle speech and Accessibility.",
+    "points": [
+      "Thinks through the Claude Code CLI (your subscription), a custom Claude endpoint, or your own Anthropic/OpenAI key, with prompt caching",
+      "Computer control through its own MCP server (--mcp-control) with a local socket that clears each action with the app",
+      "Apple SpeechAnalyzer (macOS 26) or SFSpeechRecognizer for on-device hearing; macOS voices or OpenAI for speech",
+      "Non-activating NSPanels that show over full-screen apps and are left out of screen sharing",
+      "Screenshots via screencapture, read and deleted at once; everything else stays in ~/Library/Application Support/Iris"
+    ]
+  },
+  "fallback": {
+    "version": "0.1.0",
+    "stars": 0,
+    "releaseNotes": "## 0.1.0\n\nFirst public release.\n\n- Screen-aware voice and text chat with a pointing, drawing cursor\n- Dictation into any app\n- Computer control with per-ability switches and approvals\n- Background jobs, projects with APIs, self-updating skills and memory\n- Claude subscription, custom endpoint, Anthropic or OpenAI"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "20261202-180200-demo",
+  "title": "Trains to Edinburgh on Friday",
+  "titled": true,
+  "created": "2026-12-02T18:02:00Z",
+  "updated": "2026-12-02T18:03:30Z",
+  "project": "weekend-trip",
+  "access": "Assist",
+  "memory": true,
+  "skills": [],
+  "model": "",
+  "effort": "",
+  "items": [
+    { "user": true, "text": "Which of these trains gets me there before 7?", "notes": [], "next": [], "at": "2026-12-02T18:02:00Z", "screen": true },
+    { "user": false, "text": "The **15:30** gets in at 18:41 and is the cheapest at £42. The 16:00 is direct but arrives at 19:05.", "notes": ["boxed: 15:30 departure row"], "next": [], "at": "2026-12-02T18:02:08Z", "screen": false }
+  ]
+}

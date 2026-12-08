@@ -1,0 +1,19 @@
+{
+  "id": "20261201-091500-demo",
+  "title": "Which export setting keeps layers",
+  "titled": true,
+  "created": "2026-12-01T09:15:00Z",
+  "updated": "2026-12-01T09:16:10Z",
+  "project": null,
+  "access": "Assist",
+  "memory": true,
+  "skills": [],
+  "model": "",
+  "effort": "",
+  "items": [
+    { "user": true, "text": "Which of these export options keeps my layers?", "notes": [], "next": [], "at": "2026-12-01T09:15:00Z", "screen": true },
+    { "user": false, "text": "Pick **PSD** in the Format menu, then tick **Layers** under Options. PNG and JPEG flatten everything into one image.", "notes": ["pointed at: Format menu", "circled: Layers checkbox"], "next": [], "at": "2026-12-01T09:15:06Z", "screen": false },
+    { "user": true, "text": "And how big will the file be?", "notes": [], "next": [], "at": "2026-12-01T09:16:00Z", "screen": true },
+    { "user": false, "text": "About 48 MB: the size readout under the preview says so. Turning off **Maximize Compatibility** brings it to roughly 30 MB.", "notes": ["highlighted: File size readout"], "next": [], "at": "2026-12-01T09:16:10Z", "screen": false }
+  ]
+}

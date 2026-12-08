@@ -1,0 +1,11 @@
+{
+  "id": "weekend-trip",
+  "name": "Weekend trip",
+  "description": "Plans, bookings and budget for a city break in Edinburgh.",
+  "instructions": "Help plan and book a two-night city break. Keep the total under £400, prefer trains to flights, and list prices with what's included.",
+  "apis": [
+    { "name": "weather", "base_url": "https://api.open-meteo.com/v1", "headers": {}, "notes": "Open-Meteo forecast, no key needed (e.g. forecast?latitude=55.95&longitude=-3.19&daily=temperature_2m_max)" }
+  ],
+  "skills": [],
+  "memory_default": true
+}
