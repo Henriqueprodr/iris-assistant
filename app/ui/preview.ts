@@ -86,7 +86,7 @@ if (q.has("visible")) {
 }
 if (q.has("no-screen")) state.settings.use_screen = false;
 const icon = q.get("icon");
-if (icon && ["K1", "K2", "K3", "K4", "K5", "K6", "K7", "K8", "B1"].includes(icon)) {
+if (icon && ["K1", "K2", "K3", "K4", "K5", "K6", "K8", "B1"].includes(icon)) {
   state.settings.app_icon = icon as typeof state.settings.app_icon;
 }
 if (q.has("jobs")) state.jobs = [{ id: "j1", title: "Cheaper 27-inch monitors", brief: "Find cheaper 27-inch monitors", created: now, status: "Done", schedule: "Once", next_run: null, last_run: now, runs: 1, answer: "The Dell S2725DS at £179 is the best deal", numbers: [], note: "", next_steps: [], error: null, unread: true }];

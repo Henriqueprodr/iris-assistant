@@ -173,16 +173,6 @@ icon("K6-night-robot",
      extra_defs=lin("f6", [(0, "#060d33"), (.55, "#14287a"), (1, "#2f6fe0")]),
      puff=dict(hi="#fff", hio=".95", sh="#2f4fb0", sho=".45", cast=".35"))
 
-# ---------------------------------------------------------------- K7 PA monogram (iridescent PP style)
-icon("K7-pa-monogram",
-     field("f7"),
-     '<g filter="url(#puff)" fill="none" stroke="url(#g7)" stroke-width="72" stroke-linecap="round" stroke-linejoin="round">'
-     '<path d="M262 720 L334 300 H452 A105 105 0 0 1 432 510 H300"/>'
-     '<path d="M545 720 L668 300 L782 720 M606 575 H736"/></g>',
-     extra_defs=lin("f7", [(0, "#1b1c21"), (1, "#0b0c0f")])
-     + lin("g7", [(0, "#9cc0ff"), (.35, "#e6efff"), (.6, "#b6c8ff"), (.85, "#ffd9c7"), (1, "#81b6ff")], 0, 0, 1, 1),
-     puff=dict(hi="#fff", hio=".9", sh="#1c2b55", sho=".55", cast=".5", pb=7, pdy=7, ndy=-7))
-
 # ---------------------------------------------------------------- K8 white tile (blue "C" style)
 icon("K8-white-tile",
      field("f8"),

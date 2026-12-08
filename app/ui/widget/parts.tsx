@@ -181,9 +181,6 @@ const MARK_SHAPES: Record<AppIcon, ReactNode> = {
       <ellipse cx="14.5" cy="16.3" rx="1.0" ry="1.4" />
     </>
   ),
-  K7: (
-    <path fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" d="M4.2 18.0 L6.4 6.0 H10.1 A3.1 3.1 0 0 1 9.5 12.2 H5.6 M12.8 18.0 L16.4 6.0 L19.8 18.0 M14.6 13.8 H18.4" />
-  ),
   K8: (
     <>
       <circle cx="9.1" cy="4.4" r="1.5" />

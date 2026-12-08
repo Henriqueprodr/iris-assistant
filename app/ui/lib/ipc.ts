@@ -7,14 +7,13 @@ import iconK3 from "../assets/icons/k3.png";
 import iconK4 from "../assets/icons/k4.png";
 import iconK5 from "../assets/icons/k5.png";
 import iconK6 from "../assets/icons/k6.png";
-import iconK7 from "../assets/icons/k7.png";
 import iconK8 from "../assets/icons/k8.png";
 import iconB1 from "../assets/icons/b1.png";
 
 export type Shortcut = "CtrlOption" | "CtrlOptionSpace" | "ShiftControl" | "ShiftControlSpace" | "ShiftFn";
 export type Brain = "Claude" | "Anthropic" | "OpenAI";
 export type CursorColor = "Blue" | "Green" | "Red" | "Yellow";
-export type AppIcon = "K1" | "K2" | "K3" | "K4" | "K5" | "K6" | "K7" | "K8" | "B1";
+export type AppIcon = "K1" | "K2" | "K3" | "K4" | "K5" | "K6" | "K8" | "B1";
 export type Approval = "Never" | "Risky" | "Every";
 export type Access = "Assist" | "FullAccess";
 export type Schedule = "Once" | { EveryHours: number } | { DailyAt: [number, number] } | { WeekdaysAt: [number, number] } | { WeekendsAt: [number, number] };
@@ -26,7 +25,6 @@ export const APP_ICONS: { id: AppIcon; name: string; note: string; tile: string 
   { id: "K4", name: "K4 · Companion cursor", note: "Frosted flying cursor on blue aurora", tile: iconK4 },
   { id: "K5", name: "K5 · Mini bar", note: "Dark tile with glowing eyes pill", tile: iconK5 },
   { id: "K6", name: "K6 · Night robot", note: "Pearl robot under a navy starfield", tile: iconK6 },
-  { id: "K7", name: "K7 · Monogram", note: "Iridescent glass letters on black", tile: iconK7 },
   { id: "K8", name: "K8 · White tile", note: "Blue robot glyph on white", tile: iconK8 },
   { id: "B1", name: "B1 · Classic", note: "Original mint & blue visor robot", tile: iconB1 },
 ];

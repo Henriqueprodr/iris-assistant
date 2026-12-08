@@ -65,12 +65,13 @@ pub enum CursorColor {
 pub enum AppIcon {
     K1,
     #[default]
+    // K7 (a monogram) was dropped; a saved K7 falls back to the default
+    #[serde(alias = "K7")]
     K2,
     K3,
     K4,
     K5,
     K6,
-    K7,
     K8,
     B1,
 }
@@ -85,7 +86,6 @@ impl AppIcon {
             AppIcon::K4 => include_bytes!("../icons/variants/k4.png"),
             AppIcon::K5 => include_bytes!("../icons/variants/k5.png"),
             AppIcon::K6 => include_bytes!("../icons/variants/k6.png"),
-            AppIcon::K7 => include_bytes!("../icons/variants/k7.png"),
             AppIcon::K8 => include_bytes!("../icons/variants/k8.png"),
             AppIcon::B1 => include_bytes!("../icons/variants/b1.png"),
         }
