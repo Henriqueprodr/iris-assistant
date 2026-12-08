@@ -1,0 +1,24 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+
+jobs:
+  build:
+    # the speech helper uses macOS 26 APIs (behind availability checks), so it needs the macOS 26 SDK
+    runs-on: macos-26
+    defaults: { run: { working-directory: app } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: maxim-lobanov/setup-xcode@v1
+        with: { xcode-version: latest-stable }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: app/package-lock.json }
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+        with: { workspaces: app/src-tauri }
+      - run: sh scripts/check-version.sh
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: sh bundle.sh
+      - run: cargo test --manifest-path src-tauri/Cargo.toml
