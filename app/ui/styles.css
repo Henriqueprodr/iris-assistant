@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  /* the system font stack and dark (zinc) tokens */
+  --font-sans: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --color-fg: oklch(98.5% 0 0);
+  --color-muted: oklch(70.5% .015 286.067);
+  --color-popover: oklch(21% .006 285.885);
+  --color-primary: oklch(68% .15 237);
+  --color-tip: oklch(14.1% .005 285.823);
+}
+
+html, body, #root { height: 100%; margin: 0; background: transparent; overflow: hidden; line-height: 1.5; }
+body { -webkit-font-smoothing: antialiased; color: white; user-select: none; -webkit-user-select: none; cursor: default; }
+textarea, input, select { -webkit-user-select: text; user-select: text; }
+.selectable { -webkit-user-select: text; user-select: text; cursor: text; }
+#chat-window button:focus, #chat-window button:focus-visible { outline: none; }
+
+/* a shimmer on labels while it works, adapted from tw-shimmer (MIT, AgentbaseAI Inc.; see THIRD_PARTY_NOTICES.md) */
+@property --shimmer-track-height { syntax: "<length>"; inherits: true; initial-value: 200px; }
+@property --shimmer-angle { syntax: "<angle>"; inherits: true; initial-value: 15deg; }
+.shimmer {
+  --_speed: var(--shimmer-speed, 200);
+  --_spread: calc(4ch + 80px);
+  --_bg: currentColor;
+  --_fg: var(--shimmer-color, oklch(from currentColor max(.8, calc(l + .4)) c h / calc(alpha + .4)));
+  --_gradient-width: calc(var(--_spread) + var(--shimmer-track-height) * tan(var(--shimmer-angle)));
+  --_active-distance: calc(200px + var(--_gradient-width));
+  --_duration: calc(375000 / var(--_speed));
+  --_repeat-delay: var(--shimmer-repeat-delay, calc(20000 / var(--_speed)));
+  --_repeat-delay-px: calc(var(--_repeat-delay) * var(--_active-distance) / var(--_duration));
+  --_bg-width: calc(100% + 100% + var(--_gradient-width) + var(--_repeat-delay-px));
+  --_position: calc((100% - var(--_gradient-width) - var(--_repeat-delay-px)) / 2 + var(--_gradient-width) / 2 + var(--_repeat-delay-px));
+  --_mix-96: color-mix(in oklch, var(--_fg), var(--_bg) 96%);
+  --_mix-83: color-mix(in oklch, var(--_fg), var(--_bg) 83%);
+  --_mix-67: color-mix(in oklch, var(--_fg), var(--_bg) 67%);
+  --_mix-50: color-mix(in oklch, var(--_fg), var(--_bg) 50%);
+  --_mix-33: color-mix(in oklch, var(--_fg), var(--_bg) 33%);
+  --_mix-17: color-mix(in oklch, var(--_fg), var(--_bg) 17%);
+  --_mix-4: color-mix(in oklch, var(--_fg), var(--_bg) 4%);
+  background: linear-gradient(calc(90deg + var(--shimmer-angle)),
+    var(--_bg) calc(var(--_position) - var(--_spread) * .5), var(--_mix-96) calc(var(--_position) - var(--_spread) * .44),
+    var(--_mix-83) calc(var(--_position) - var(--_spread) * .37), var(--_mix-67) calc(var(--_position) - var(--_spread) * .31),
+    var(--_mix-50) calc(var(--_position) - var(--_spread) * .25), var(--_mix-33) calc(var(--_position) - var(--_spread) * .19),
+    var(--_mix-17) calc(var(--_position) - var(--_spread) * .12), var(--_mix-4) calc(var(--_position) - var(--_spread) * .06),
+    var(--_fg) var(--_position),
+    var(--_mix-4) calc(var(--_position) + var(--_spread) * .06), var(--_mix-17) calc(var(--_position) + var(--_spread) * .12),
+    var(--_mix-33) calc(var(--_position) + var(--_spread) * .19), var(--_mix-50) calc(var(--_position) + var(--_spread) * .25),
+    var(--_mix-67) calc(var(--_position) + var(--_spread) * .31), var(--_mix-83) calc(var(--_position) + var(--_spread) * .37),
+    var(--_mix-96) calc(var(--_position) + var(--_spread) * .44), var(--_bg) calc(var(--_position) + var(--_spread) * .5)) 0 0 / var(--_bg-width) 100% no-repeat;
+  -webkit-text-fill-color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: 1s linear infinite backwards tw-shimmer;
+  animation-duration: calc((var(--_duration) + var(--_repeat-delay)) * 1ms);
+}
+.shimmer-speed-250 { --shimmer-speed: 250; }
+.shimmer-repeat-delay-0 { --shimmer-repeat-delay: 0; }
+.shimmer-fg-90 { --shimmer-color: color-mix(in oklab, var(--color-fg) 90%, transparent); }
+@keyframes tw-shimmer { 0% { background-position: 100% 0; } }
+
+/* streamed words fade in from a blur */
+@keyframes sd-blurIn { 0% { opacity: 0; filter: blur(4px); } to { opacity: 1; filter: blur(0); } }
+.sd-in { animation: sd-blurIn .15s ease both; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise .18s ease-out both; }
+@keyframes pop { from { opacity: 0; transform: scale(.88); } to { opacity: 1; transform: none; } }
+.pop { animation: pop .16s ease-out both; }
+
+.scroll-thin { scrollbar-width: thin; scrollbar-color: color-mix(in oklab, var(--color-muted) 40%, transparent) transparent; }
+.scroll-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: color-mix(in oklab, var(--color-muted) 40%, transparent); border-radius: 8px; border: 2px solid transparent; background-clip: padding-box; }
+.scroll-thin::-webkit-scrollbar-track { background: transparent; }
+
+@keyframes pulse-dot { 0%,100% { opacity: .35 } 50% { opacity: 1 } }
+.dot-1 { animation: pulse-dot 1s ease-in-out infinite; }
+.dot-2 { animation: pulse-dot 1s ease-in-out .15s infinite; }
+.dot-3 { animation: pulse-dot 1s ease-in-out .3s infinite; }
+
+/* keycaps outside the widget (menu popover, settings) */
+kbd.k { font-family: var(--font-sans); font-size: 10.5px; line-height: 1; padding: 3px 5px; border-radius: 5px;
+  background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 .5px rgba(255,255,255,.14), 0 1px 0 rgba(0,0,0,.3); color: rgba(255,255,255,.7); }

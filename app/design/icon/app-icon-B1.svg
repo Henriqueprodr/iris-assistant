@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1024 1024" width="1024" height="1024">
+<defs><clipPath id="sq"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath>
+<filter id="sh" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000" flood-opacity=".28"/></filter></defs>
+<rect x="100" y="100" width="824" height="824" rx="185" fill="#000" filter="url(#sh)"/>
+<g clip-path="url(#sq)"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1024 1024" x="100" y="100" width="824" height="824">
+<defs>
+<linearGradient id="d" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="900" y2="1000">
+<stop offset="0" stop-color="#fff" stop-opacity=".10"/><stop offset="1" stop-color="#000" stop-opacity=".10"/>
+</linearGradient>
+<g id="body"><path d="M-40 1100 V420 A260 260 0 0 1 220 160 H560 A260 260 0 0 1 820 420 V1100 Z"/><circle cx="390" cy="160" r="72"/></g>
+<mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024"><use xlink:href="#body" fill="#fff" stroke="#fff" stroke-width="0"/></mask>
+</defs>
+<rect width="1024" height="1024" fill="#C8DDD2"/>
+<use xlink:href="#body" fill="#3B63E0" stroke="#3B63E0" stroke-width="0"/>
+<rect width="1024" height="1024" fill="url(#d)" mask="url(#m)"/>
+<rect x="90" y="420" width="650" height="260" rx="130" fill="#F6F3EC"/><ellipse cx="290" cy="550" rx="44" ry="58" fill="#3B63E0"/><ellipse cx="540" cy="550" rx="44" ry="58" fill="#3B63E0"/><rect x="325" y="775" width="130" height="40" rx="20" fill="#F6F3EC"/>
+</svg></g>
+</svg>

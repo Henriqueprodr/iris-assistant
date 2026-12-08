@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>LSUIElement</key><true/>
+	<key>NSMicrophoneUsageDescription</key><string>Iris listens while you hold the talk or dictation keys.</string>
+	<key>NSSpeechRecognitionUsageDescription</key><string>Iris turns what you say into text on this Mac.</string>
+	<key>NSScreenCaptureUsageDescription</key><string>Iris looks at your screen only when you ask it something, so it can point and draw.</string>
+	<key>NSAppleEventsUsageDescription</key><string>Iris pastes dictated text, opens Terminal to sign in to Claude, and controls apps and windows when you ask it to do things for you.</string>
+</dict>
+</plist>
