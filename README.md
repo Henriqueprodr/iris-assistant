@@ -27,8 +27,10 @@ Iris sits in a slim bar at the top of your screen and in the menu bar. Hold a ke
 
 ## Install
 ```sh
+brew trust henriqueprodr/tap        # Homebrew asks you to trust third-party taps once
 brew install --cask henriqueprodr/tap/iris-assistant
 ```
+The cask clears the quarantine flag for you, so the first-launch step below only applies to the zip.
 Or download the latest `Iris-<version>.zip` from [Releases](https://github.com/Henriqueprodr/iris-assistant/releases/latest) and drag **Iris.app** to Applications. Release builds are for Apple silicon; on an Intel Mac, build from source.
 
 **First launch:** builds are ad-hoc signed, not notarized. macOS will say it "can't verify the developer". Right-click the app → **Open** → **Open**, or run:
