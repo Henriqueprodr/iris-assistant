@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+## 0.1.1
+- New app icon: the K4 Companion cursor.
+
 ## 0.1.0
 First public release.
 - Screen-aware voice and text chat with a companion cursor that points and draws.
