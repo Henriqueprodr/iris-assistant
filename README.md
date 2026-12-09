@@ -14,6 +14,8 @@
 
 Iris sits in a slim bar at the top of your screen and in the menu bar. Hold a key and talk, or type: it looks at what's on your screen, answers out loud, flies a little cursor to the thing it's talking about and draws circles, boxes and arrows over it. It can also do the clicking for you, run longer research as background jobs, and remember what matters to you. It thinks through your **Claude subscription** (via Claude Code), so no API key is needed. Your own Anthropic or OpenAI key works too.
 
+> **Unofficial rebuild.** Iris is an independent, open-source app inspired by [HeyClicky](https://heyclicky.com) and the always-on-screen panel of [Cluely](https://cluely.com). It is not affiliated with or endorsed by either and contains none of their code, sounds or artwork. See [DISCLAIMER.md](DISCLAIMER.md).
+
 ## Features
 - **Talk about your screen.** Hold ⌃ Control + ⌥ Option, speak and let go. Iris sees the screen and the full text of the windows on it (through Accessibility), including what's scrolled out of view.
 - **Points and draws.** A companion cursor flies to what it means and marks it with circles, boxes, arrows and highlights.
