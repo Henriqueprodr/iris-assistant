@@ -67,3 +67,6 @@ SHA256SUMS.txt
 
 # --- macOS ---
 .DS_Store
+
+# Icon tool backups
+design/icon/previous/
